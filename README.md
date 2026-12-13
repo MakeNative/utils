@@ -349,6 +349,36 @@ Grenzen: Auch der Agent kann irren. Er ist eine zweite Schicht hinter einer
 schnellen Wortprüfung, kein Ersatz für Sperren im Code. Was nie passieren darf,
 gehört in den Code, nicht nur in einen Text.
 
+### `/utils:filmen` – Rohmaterial einer langen Agenten-Arbeit sammeln
+
+Wenn Agenten über Tage an einem großen Produkt bauen, ist das gutes Material für
+einen Kurs oder eine Demo. Hinterher lässt es sich aber kaum noch filmen.
+`/utils:filmen` legt dafür einen Ordner an und startet den Agenten `film-agent`
+im Hintergrund, beim ersten Mal und nach jedem Meilenstein.
+
+```
+/utils:filmen shop-web
+/utils:filmen shop-web "Bereich 3 ist live"
+```
+
+Der Agent sammelt nur Rohmaterial. Er schneidet nichts und ändert nichts an der
+Arbeit.
+
+- **Motive:** das Produkt im Browser (Playwright), Claude Code live im Terminal
+  (ffmpeg, falls der Rechner einen angemeldeten Bildschirm hat), Code-Diffs,
+  Pipeline-Protokolle, die Zeile für Zeile einlaufen, Tests von Rot zu Grün,
+  Designs Schritt für Schritt und die Geschichte der Zusammenarbeit mit den
+  eigenen Nachrichten der Person und ihrer Uhrzeit.
+- **Ablage:** `~/make-native-film/<arbeit>/`, darin `clips/` mit einem
+  Begleitzettel je Clip (Inhalt, Quelle, Vorschlag für den Sprechtext),
+  `timeline.md` als Schnittliste, `stats.md` mit Zahlen zum Einblenden und
+  `state.json`, damit jeder Lauf nur Neues filmt.
+- **Regeln:** keine Geheimnisse im Bild (Passwörter, Tokens, Adressen),
+  nachgestellte Szenen gekennzeichnet, Rechner schonen.
+
+Push-Nachrichten auf dem Handy filmt die Person selbst. Die Sitzung warnt sie
+vorher mit einer kurzen Nachricht vor.
+
 ## MakeNative
 
 Dieses Plugin ist Teil von [MakeNative](https://makenative.de). Wir arbeiten jeden Tag mit
